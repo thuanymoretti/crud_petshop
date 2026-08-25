@@ -3,7 +3,7 @@
 $host = "localhost";
 $usuario = "root";
 $senha = "root";
-$banco = "crud_petshop";
+$banco = "crud_ptshop";
 
 $conexao = new mysqli($host, $usuario, $senha, $banco);
 
