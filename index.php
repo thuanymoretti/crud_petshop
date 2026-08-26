@@ -31,7 +31,7 @@ $animais = mysqli_query($conexao, "SELECT * FROM animais");
         <br>
 
     <form action="public/cadastrar.php" method="post">
-        <a href="public/visualizar_cadastrados.php">Visualizar Animais Cadastrados:</a>
+        <a href="public/visualizar_cadastros.php">Visualizar Animais Cadastrados:</a>
         <br>
 
 
