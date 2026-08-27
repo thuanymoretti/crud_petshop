@@ -1,9 +1,7 @@
 <?php
 
 include "../infra/conexao.php";
-
-$sql = "SELECT * FROM clientes ORDER BY nome_usuario";
-$clientes = $conexao->query($sql);
+$clientes = mysqli_query($conexao,"SELECT * FROM clientes ORDER BY nome");
 
 ?>
 
@@ -18,25 +16,17 @@ $clientes = $conexao->query($sql);
 </head>
 
 <body>
+
 <header>
-    <link rel="stylesheet" href="../style/style.css">
+    <h1>Cadastrar Animal</h1>
 </header>
 
 <main>
-<?php if (isset($_GET["sucesso"])) { ?>
-    <h2>Animal cadastrado com sucesso!</h2>
-    <a href="../index.php">
-        <button>Voltar para o início</button>
-    </a>
-
-<?php } else { ?>
-
-    <h2>- Cadastre um novo animal! -</h2>
 
     <form action="cadastrar.php" method="POST">
-       <input type="hidden" name="tipo" value="animal">
+        <input type="hidden" name="tipo" value="animal">
 
-        <label>Nome do Animal:</label>
+        <label>Nome do animal:</label>
         <input type="text" name="nome_animal" required>
         <br>
 
@@ -49,34 +39,38 @@ $clientes = $conexao->query($sql);
         <br>
 
         <label>Idade:</label>
-        <input type="number" name="idade" required>
+        <input type="number" name="idade" min="0" required>
         <br>
 
-        <label>Usuário:</label>
-
+        <label>Responsável:</label>
         <select name="usuario_id" required>
-            <option value="">Selecione um usuário</option>
-            <?php while ($cliente = $clientes->fetch_assoc()) { ?>
-            
-                <option value="<?= $cliente["id"] ?>">
-                    <?= htmlspecialchars($cliente["nome"]) ?>
-                </option>
-            <?php } ?>
+            <option value=""> Selecione um cliente </option>
+
+            <?php 
+            $clientes = $conn->query("SELECT id, nome FROM clientes ORDER BY nome");
+            while ($cliente = $clientes->fetch_assoc() ){
+            ?>
+              <option value=" <?php echo $cliente['id'] ?>"><?php echo $cliente['nome'] ?></option>
+            <?php
+            };
+            ?>
+
         </select>
+
         <br>
-        
+
         <button type="submit">
-            Cadastrar
+            Cadastrar animal
         </button>
+
     </form>
+    <br>
 
     <a href="../index.php">
         <button type="button">
             Voltar para o início
         </button>
     </a>
-
-<?php } ?>
 
 </main>
 </body>

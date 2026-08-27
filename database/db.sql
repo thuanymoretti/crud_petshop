@@ -1,20 +1,21 @@
 CREATE DATABASE crud_ptshop;
 USE crud_ptshop;
 
-create table clientes(
-    id int primary key auto_increment,
-    nome_usuario varchar(100) not null,
-    email varchar(100) not null,
-    telefone varchar(15) not null,
-    endereco varchar(255) not null
+CREATE TABLE clientes (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    telefone VARCHAR(15) NOT NULL,
+    endereco VARCHAR(255) NOT NULL
 );
 
-create table animais(
-    id int primary key auto_increment,
-    nome_animal varchar(100) not null,
-    especie text not null,
-    raca varchar(100) not null,
-    idade int not null,
-    usuario_id int,
+CREATE TABLE animais (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nome_animal VARCHAR(100) NOT NULL,
+    especie VARCHAR(100) NOT NULL,
+    raca VARCHAR(100) NOT NULL,
+    idade INT NOT NULL,
+    usuario_id INT NOT NULL,
+
     FOREIGN KEY (usuario_id) REFERENCES clientes(id)
 );

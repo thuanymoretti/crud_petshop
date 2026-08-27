@@ -1,6 +1,7 @@
 <?php
+
 include "infra/conexao.php";
-$animais = mysqli_query($conexao, "SELECT * FROM animais");
+
 ?>
 
 <!DOCTYPE html>
@@ -8,33 +9,40 @@ $animais = mysqli_query($conexao, "SELECT * FROM animais");
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>-Pet Shop-</title>
-    <link rel="stylesheet" href="css/style.css">
+    <title>AUmigos Pet Shop</title>
+    <link rel="stylesheet" href="style/style.css">
 </head>
 
-<body> 
-    <header>
-        <h1>-Pet Shop-</h1>
+<body>
+
+<header>
+    <h1>AUmigos Pet Shop</h1>
+
 </header>
 
 <main>
-    <h2> Cadastro de Animais</h2>
 
-    <form action="public/cadastrar.php" method="post">
-        <a href="public/crud_usuarios.php">Cadastrar Usuário:</a>
-        <br>
+    <h2>Menu Principal</h2>
 
-    <form action="public/cadastrar.php" method="post">
-        <a href="public/crud_animais.php">Cadastrar Animal:</a>
-        <br>
+    <a href="public/crud_usuarios.php">
+        Cadastrar Cliente
+    </a>
 
-    <form action="public/cadastrar.php" method="post">
-        <a href="public/visualizar_cadastros.php">Visualizar Animais Cadastrados:</a>
-        <br>
+    <br><br>
 
+    <a href="public/crud_animais.php">
+        Cadastrar Animal
+    </a>
 
-    
+    <br><br>
 
+    <a href="public/visualizar_cadastros.php">
+        Visualizar Animais
+    </a>
 
+</main>
+
+</body>
+
+</html>
